@@ -1,6 +1,6 @@
 import { Avatar } from '@mui/material';
 
-const COLORS = ['#F7CB45', '#d97706', '#db2777', '#059669', '#d97706', '#0891b2', '#dc2626'];
+const COLORS = ['#F7CB45', '#f59e0b', '#d97706', '#facc15', '#eab308', '#b45309', '#fbbf24'];
 
 export function colorForName(name = '') {
   let hash = 0;
@@ -15,11 +15,11 @@ export default function UserAvatar({ username = 'user', size = 52, ring = false 
         width: size,
         height: size,
         bgcolor: colorForName(username),
-        color: '#fff',
+        color: '#191919',
         fontWeight: 800,
         fontSize: Math.max(14, size * 0.38),
         border: ring ? '3px solid rgba(255,255,255,.9)' : 'none',
-        boxShadow: ring ? '0 0 0 2px rgba(37,99,235,.55)' : 'none',
+        boxShadow: ring ? '0 0 0 2px rgba(247,203,69,.65)' : 'none',
         flexShrink: 0,
       }}
     >

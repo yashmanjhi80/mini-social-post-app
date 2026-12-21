@@ -187,12 +187,12 @@ export default function AuthPage() {
                   sx={{
                     py: 1.65,
                     borderRadius: 999,
-                    bgcolor: '#fff',
-                    color: '#0f172a',
+                    bgcolor: '#F7CB45',
+                    color: '#191919',
                     fontWeight: 900,
                     fontSize: '1rem',
                     textTransform: 'none',
-                    '&:hover': { bgcolor: '#e2e8f0' },
+                    '&:hover': { bgcolor: '#facc15' },
                   }}
                 >
                   {loading ? <CircularProgress size={24} /> : isRegister ? 'Create account' : 'Sign in with Email'}
@@ -200,7 +200,7 @@ export default function AuthPage() {
               </Stack>
             </Box>
 
-            <Stack direction="row" alignItems="center" justifyContent="center" spacing={0.8} sx={{ mt: 2.2, color: '#34d399' }}>
+            <Stack direction="row" alignItems="center" justifyContent="center" spacing={0.8} sx={{ mt: 2.2, color: '#facc15' }}>
               <PipitIcon name="shield" size={22} />
               <Typography variant="body2" sx={{ fontWeight: 800 }}>
                 Secure password hashing • Fast • Simple
@@ -222,16 +222,16 @@ export default function AuthPage() {
 
             <Stack direction="row" justifyContent="center" spacing={2} sx={{ mt: 2, color: '#64748b' }}>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <PipitIcon name="heart-outline" size={22} />
-                <Typography variant="caption">Like</Typography>
+                <PipitIcon name="heart-outline" size={26} />
+                <Typography variant="body2" sx={{ fontWeight: 700 }}>Like</Typography>
               </Stack>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <PipitIcon name="comment" size={22} />
-                <Typography variant="caption">Comment</Typography>
+                <PipitIcon name="comment" size={26} />
+                <Typography variant="body2" sx={{ fontWeight: 700 }}>Comment</Typography>
               </Stack>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <PipitIcon name="group" size={22} />
-                <Typography variant="caption">Connect</Typography>
+                <PipitIcon name="group" size={26} />
+                <Typography variant="body2" sx={{ fontWeight: 700 }}>Connect</Typography>
               </Stack>
             </Stack>
           </Box>

@@ -118,7 +118,7 @@ export default function PostCard({
           <UserAvatar username={post.username} size={56} ring />
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-              <Typography variant="h6" sx={{ fontWeight: 900, lineHeight: 1.15, maxWidth: 170 }} noWrap>
+              <Typography variant="h6" sx={{ fontWeight: 900, lineHeight: 1.15, maxWidth: 220 }} noWrap>
                 {post.authorName || post.username}
               </Typography>
               <Chip
@@ -128,7 +128,7 @@ export default function PostCard({
                 sx={{
                   height: 28,
                   borderRadius: 999,
-                  bgcolor: 'rgba(37,99,235,.14)',
+                  bgcolor: 'rgba(247,203,69,.14)',
                   color: '#facc15',
                   fontWeight: 900,
                   '& .MuiChip-icon': { color: '#fde68a', ml: 0.7 },
@@ -147,8 +147,8 @@ export default function PostCard({
               onClick={() => onFollow(post.username)}
               sx={{
                 borderRadius: 999,
-                px: { xs: 1.8, sm: 2.6 },
-                py: 0.75,
+                px: { xs: 1.6, sm: 2.2 },
+                py: 0.6,
                 fontWeight: 900,
                 textTransform: 'none',
                 borderWidth: 2,
@@ -223,9 +223,9 @@ export default function PostCard({
             px: 1.6,
             py: 1.05,
             borderRadius: 2.5,
-            color: '#fef3c7',
-            background: 'linear-gradient(90deg, rgba(88,28,135,.78), rgba(49,46,129,.72))',
-            border: '1px solid rgba(192,132,252,.35)',
+            color: '#fde68a',
+            background: 'linear-gradient(90deg, rgba(247,203,69,.22), rgba(217,119,6,.22))',
+            border: '1px solid rgba(247,203,69,.45)',
           }}
         >
           <Stack direction="row" spacing={0.8} alignItems="center" sx={{ minWidth: 0 }}>
@@ -266,7 +266,7 @@ export default function PostCard({
               <PipitIcon name="comment" size={28} />
             </IconButton>
             <Typography sx={{ fontWeight: 900, minWidth: 18 }}>{post.commentCount}</Typography>
-            <Chip label="+5" size="small" sx={{ height: 24, bgcolor: 'rgba(124,58,237,.22)', color: '#fde68a', fontWeight: 900 }} />
+            <Chip label="+5" size="small" sx={{ height: 24, bgcolor: 'rgba(247,203,69,.18)', color: '#facc15', fontWeight: 900 }} />
           </Stack>
 
           <IconButton aria-label="Share post" onClick={sharePost} sx={{ color: 'text.secondary' }}>
@@ -316,7 +316,7 @@ export default function PostCard({
                   Tap any suggestion to use it
                 </Typography>
               </Box>
-              <Chip label="+5 Points" size="small" sx={{ bgcolor: 'rgba(124,58,237,.22)', color: '#fde68a', fontWeight: 900 }} />
+              <Chip label="+5 Points" size="small" sx={{ bgcolor: 'rgba(247,203,69,.18)', color: '#facc15', fontWeight: 900 }} />
             </Stack>
             <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1} sx={{ mt: 1.4 }}>
               {COMMENT_SUGGESTIONS.map((suggestion) => (

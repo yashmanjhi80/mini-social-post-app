@@ -375,9 +375,9 @@ function SocialApp({ mode, onToggleMode }) {
   if (!user) return <AuthPage />;
 
   const navItems = [
-    { value: 'home', label: 'Home', icon: <PipitIcon name="home" size={28} /> },
-    { value: 'leaders', label: 'Leader Board', icon: <PipitIcon name="trophy" size={28} /> },
-    { value: 'profile', label: 'Profile', icon: <PipitIcon name="profile" size={28} /> },
+    { value: 'home', label: 'Home', icon: <PipitIcon name="home" size={30} /> },
+    { value: 'leaders', label: 'Leader Board', icon: <PipitIcon name="trophy" size={32} /> },
+    { value: 'profile', label: 'Profile', icon: <PipitIcon name="profile" size={30} /> },
   ];
 
   function handleNav(value) {
@@ -460,7 +460,7 @@ function SocialApp({ mode, onToggleMode }) {
             <Chip
               icon={<PipitIcon name="star" size={28} />}
               label={points}
-              sx={{ fontWeight: 950, bgcolor: 'action.hover', '& .MuiChip-label': { color: '#ef4444', fontSize: '1rem' } }}
+              sx={{ fontWeight: 950, bgcolor: 'action.hover', '& .MuiChip-label': { color: '#F7CB45', fontSize: '1rem' } }}
             />
             <Chip
               icon={<PipitIcon name="group" size={28} />}
@@ -640,20 +640,19 @@ function SocialApp({ mode, onToggleMode }) {
                       <TextField
                         value={searchInput}
                         onChange={(event) => setSearchInput(event.target.value)}
-                        placeholder="Search promotions, users, posts..."
+                        placeholder="Search posts, users..."
                         size="small"
                         fullWidth
                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 3, py: 0.4 } }}
                       />
-                      <IconButton aria-label="Search" sx={{ border: '2px solid #F7CB45', color: '#F7CB45', width: 48, height: 48 }}>
+                      <IconButton aria-label="Search" sx={{ border: '2px solid #F7CB45', color: '#F7CB45', width: 44, height: 44, flexShrink: 0 }}>
                         <PipitIcon name="search" size={28} />
                       </IconButton>
-                      <UserAvatar username={user.username} size={48} ring />
                     </Stack>
 
-                    <Paper elevation={0} sx={{ borderRadius: 4, p: 2.2, mb: 2.2, border: '1px solid', borderColor: 'divider' }}>
+                    <Paper elevation={0} sx={{ borderRadius: 4, p: 1.8, mb: 2, border: '1px solid', borderColor: 'divider' }}>
                       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ xs: 'stretch', sm: 'center' }} justifyContent="space-between">
-                        <Typography variant="h5" sx={{ fontWeight: 950 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 950 }}>
                           Create Post
                         </Typography>
                         <Stack direction="row" sx={{ bgcolor: 'action.hover', borderRadius: 999, p: 0.4 }}>
@@ -674,7 +673,7 @@ function SocialApp({ mode, onToggleMode }) {
                       <Button
                         fullWidth
                         onClick={() => setCreateOpen(true)}
-                        sx={{ justifyContent: 'flex-start', px: 0.5, py: 2.4, color: 'text.secondary', fontSize: '1.08rem', fontWeight: 600 }}
+                        sx={{ justifyContent: 'flex-start', px: 0.5, py: 1.5, color: 'text.secondary', fontSize: '1.08rem', fontWeight: 600 }}
                       >
                         What's on your mind?
                       </Button>
@@ -690,7 +689,7 @@ function SocialApp({ mode, onToggleMode }) {
                             Promote
                           </Button>
                           <Box sx={{ flex: 1 }} />
-                          <Button variant="outlined" startIcon={<PipitIcon name="send" size={28} />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3, py: 1, fontWeight: 950, color: 'text.primary', borderColor: 'text.secondary' }}>
+                          <Button variant="contained" startIcon={<PipitIcon name="send" size={24} />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3, py: 1, fontWeight: 950 }}>
                             Post
                           </Button>
                         </Stack>
@@ -715,7 +714,7 @@ function SocialApp({ mode, onToggleMode }) {
                             py: 2.2,
                             fontWeight: 950,
                             bgcolor: feedSort === value ? '#F7CB45' : 'transparent',
-                            color: feedSort === value ? '#fff' : 'text.secondary',
+                            color: feedSort === value ? '#191919' : 'text.secondary',
                             border: '1px solid',
                             borderColor: feedSort === value ? '#F7CB45' : 'divider',
                           }}
@@ -728,14 +727,14 @@ function SocialApp({ mode, onToggleMode }) {
                         <Typography variant="h6" sx={{ fontWeight: 950, mb: 1.6 }}>
                           Suggested for you
                         </Typography>
-                        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4,1fr)' }, gap: 1.4 }}>
+                        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 1.4 }}>
                           {suggestedUsers.map((suggestion) => (
                             <Paper key={suggestion.username} elevation={0} sx={{ position: 'relative', borderRadius: 3, p: 1.6, textAlign: 'center', bgcolor: 'action.hover' }}>
                               <IconButton
                                 size="small"
                                 aria-label={`Dismiss ${suggestion.username}`}
                                 onClick={() => setDismissedSuggestions((current) => [...current, suggestion.username])}
-                                sx={{ position: 'absolute', top: 6, right: 6, bgcolor: '#fff', color: '#111827', width: 28, height: 28 }}
+                                sx={{ position: 'absolute', top: 6, right: 6, bgcolor: 'action.hover', color: 'text.primary', width: 28, height: 28 }}
                               >
                                 <PipitIcon name="close" size={22} />
                               </IconButton>
@@ -873,14 +872,13 @@ function SocialApp({ mode, onToggleMode }) {
           bottom: { xs: 92, md: 32 },
           width: 64,
           height: 64,
-          bgcolor: 'transparent',
-          color: '#F7CB45',
-          border: '2px solid #F7CB45',
-          boxShadow: '0 12px 30px rgba(37,99,235,.28)',
-          '&:hover': { bgcolor: 'rgba(37,99,235,.12)' },
+          bgcolor: '#F7CB45',
+          color: '#191919',
+          boxShadow: '0 12px 30px rgba(247,203,69,.35)',
+          '&:hover': { bgcolor: '#facc15' },
         }}
       >
-        <PipitIcon name="plus" size={42} />
+        <PipitIcon name="plus" size={36} />
       </Fab>
 
       {isMobile && (
@@ -901,7 +899,7 @@ function SocialApp({ mode, onToggleMode }) {
             showLabels
             value={view === 'social' ? 'home' : view}
             onChange={(_event, value) => handleNav(value)}
-            sx={{ bgcolor: 'transparent', height: 72, '& .MuiBottomNavigationAction-label': { fontSize: '.72rem', fontWeight: 800 } }}
+            sx={{ bgcolor: 'transparent', height: 72, '& .MuiBottomNavigationAction-label': { fontSize: '.72rem', fontWeight: 800 }, '& .Mui-selected': { color: '#F7CB45' } }}
           >
             {navItems.map((item) => (
               <BottomNavigationAction key={item.value} value={item.value} label={item.label} icon={item.icon} sx={{ minWidth: 0, px: 0.2 }} />
