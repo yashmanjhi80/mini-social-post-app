@@ -363,9 +363,14 @@ function SocialApp({ mode, onToggleMode }) {
   if (checkingSession) {
     return (
       <Box sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', bgcolor: 'background.default' }}>
-        <Stack spacing={2} alignItems="center">
-          <CircularProgress />
-          <Typography color="text.secondary">Opening PIPIT...</Typography>
+        <Stack spacing={1.6} alignItems="center">
+          <Box component="img" src="/pipit-bird.png" alt="" className="pipit-loading-bird" />
+          <Box className="pipit-loading-shadow" />
+          <Stack direction="row" spacing={0.9} sx={{ pt: 1 }}>
+            <Box className="pipit-loading-dot" sx={{ animationDelay: '0s' }} />
+            <Box className="pipit-loading-dot" sx={{ animationDelay: '.15s' }} />
+            <Box className="pipit-loading-dot" sx={{ animationDelay: '.3s' }} />
+          </Stack>
         </Stack>
       </Box>
     );
