@@ -79,7 +79,7 @@ export default function AuthPage() {
         >
           <Box sx={{ px: 3, pt: { xs: 4, sm: 5 }, pb: 3, textAlign: 'center', position: 'relative' }}>
             <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2.5 }}>
-              <Box component="img" src="/pipit-logo-dark.png" alt="PIPIT logo" sx={{ width: { xs: 240, sm: 280 }, maxWidth: '80%', display: 'block' }} />
+              <Box component="img" src="/pipit-logo-charcoal.png" alt="PIPIT logo" sx={{ width: { xs: 240, sm: 280 }, maxWidth: '80%', display: 'block' }} />
             </Box>
             <Typography variant="h4" sx={{ fontWeight: 900, letterSpacing: '-.03em', lineHeight: 1.08, color: '#0f172a' }}>
               Post. Like. Earn Points.
