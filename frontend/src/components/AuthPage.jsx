@@ -54,8 +54,9 @@ export default function AuthPage() {
     setError('');
     setLoading(true);
     try {
-      if (isRegister) await register(form);
-      else await login({ email: form.email, password: form.password });
+      const minWait = new Promise((resolve) => setTimeout(resolve, 1800));
+      if (isRegister) await Promise.all([register(form), minWait]);
+      else await Promise.all([login({ email: form.email, password: form.password }), minWait]);
     } catch (err) {
       setError(err.message);
     } finally {
