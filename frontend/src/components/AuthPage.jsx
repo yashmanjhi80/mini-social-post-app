@@ -65,6 +65,22 @@ export default function AuthPage() {
 
   return (
     <Box sx={{ minHeight: '100dvh', bgcolor: '#f2b705', color: '#0f172a' }}>
+      {loading && (
+        <Box sx={{ position: 'fixed', inset: 0, zIndex: 2000, display: 'grid', placeItems: 'center', bgcolor: 'rgba(5,11,24,.55)', backdropFilter: 'blur(6px)' }}>
+          <Stack spacing={1.6} alignItems="center">
+            <Box className="pipit-bird-wrap">
+              <Box component="img" src="/pipit-body.png" alt="" />
+              <Box component="img" src="/pipit-wing.png" alt="" className="pipit-bird-wing" />
+            </Box>
+            <Box className="pipit-loading-shadow" />
+            <Stack direction="row" spacing={0.9} sx={{ pt: 1 }}>
+              <Box className="pipit-loading-dot" sx={{ animationDelay: '0s' }} />
+              <Box className="pipit-loading-dot" sx={{ animationDelay: '.15s' }} />
+              <Box className="pipit-loading-dot" sx={{ animationDelay: '.3s' }} />
+            </Stack>
+          </Stack>
+        </Box>
+      )}
       <Container maxWidth="sm" sx={{ px: { xs: 0, sm: 2 }, py: { xs: 0, sm: 3 } }}>
         <Paper
           elevation={0}

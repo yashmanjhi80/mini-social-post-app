@@ -111,7 +111,7 @@ function SocialApp({ mode, onToggleMode }) {
   const prevUserRef = useRef(null);
   useEffect(() => {
     if (!prevUserRef.current && user && !checkingSession) {
-      setWelcomeBird(true);
+      setWelcomeBird(false);
       const timer = setTimeout(() => setWelcomeBird(false), 2200);
       prevUserRef.current = user;
       return () => clearTimeout(timer);
