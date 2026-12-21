@@ -1,0 +1,41 @@
+import { Avatar } from '@mui/material';
+
+const COLORS = ['#2563eb', '#7c3aed', '#db2777', '#059669', '#d97706', '#0891b2', '#dc2626'];
+
+export function colorForName(name = '') {
+  let hash = 0;
+  for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return COLORS[hash % COLORS.length];
+}
+
+export default function UserAvatar({ username = 'user', size = 52, ring = false }) {
+  return (
+    <Avatar
+      sx={{
+        width: size,
+        height: size,
+        bgcolor: colorForName(username),
+        color: '#fff',
+        fontWeight: 800,
+        fontSize: Math.max(14, size * 0.38),
+        border: ring ? '3px solid rgba(255,255,255,.9)' : 'none',
+        boxShadow: ring ? '0 0 0 2px rgba(37,99,235,.55)' : 'none',
+        flexShrink: 0,
+      }}
+    >
+      {username.slice(0, 1).toUpperCase()}
+    </Avatar>
+  );
+}
+
+export function timeAgo(dateValue) {
+  const seconds = Math.max(1, Math.floor((Date.now() - new Date(dateValue).getTime()) / 1000));
+  if (seconds < 60) return 'just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} minute${minutes === 1 ? '' : 's'} ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'} ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days} day${days === 1 ? '' : 's'} ago`;
+  return new Date(dateValue).toLocaleDateString();
+}
