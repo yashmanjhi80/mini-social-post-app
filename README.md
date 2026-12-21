@@ -207,4 +207,4 @@ The included `render.yaml` can also be used as a Render Blueprint.
 
 ## Design notes
 
-The UI follows the supplied TaskPlanet Social screenshots: dark navy background, large "Social" heading, points pill, rounded post cards, Boosted label, Diamond/Member chip, outlined Follow button, purple "Like + Comment to earn +5 Pts" strip, +5 chips beside like/comment counts, floating create button, and five-item bottom navigation. The login screen uses the reference app's yellow hero with a dark rounded sheet.
+PIPIT has its own yellow-and-charcoal brand identity: a geometric pipit bird logo with a hidden "P", a custom yellow filled icon set, dark navy background, points pill, rounded post cards, Boosted label, Diamond/Member chip, Follow button, yellow "Like + Comment to earn +5 Pts" strip, +5 chips beside like/comment counts, a floating create button, and a three-item bottom navigation (Home, Leader Board, Profile). The login screen uses a yellow hero with the PIPIT logo and a dark rounded sheet, and a wing-flapping bird loading animation plays while signing in.
