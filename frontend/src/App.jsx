@@ -394,8 +394,6 @@ function SocialApp({ mode, onToggleMode }) {
 
   const navItems = [
     { value: 'home', label: 'Home', icon: <HomeOutlinedIcon /> },
-    { value: 'create', label: 'Tasks', icon: <AssignmentOutlinedIcon /> },
-    { value: 'social', label: 'Social', icon: <PublicIcon /> },
     { value: 'leaders', label: 'Leader Board', icon: <EmojiEventsOutlinedIcon /> },
     { value: 'profile', label: 'Profile', icon: <ChatBubbleOutlineIcon /> },
   ];
