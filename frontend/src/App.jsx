@@ -107,6 +107,17 @@ function SocialApp({ mode, onToggleMode }) {
   const [feedSort, setFeedSort] = useState('latest');
   const [feedCategory, setFeedCategory] = useState('all');
   const [dismissedSuggestions, setDismissedSuggestions] = useState([]);
+  const [welcomeBird, setWelcomeBird] = useState(false);
+  const prevUserRef = useRef(null);
+  useEffect(() => {
+    if (!prevUserRef.current && user && !checkingSession) {
+      setWelcomeBird(true);
+      const timer = setTimeout(() => setWelcomeBird(false), 2200);
+      prevUserRef.current = user;
+      return () => clearTimeout(timer);
+    }
+    prevUserRef.current = user;
+  }, [user, checkingSession]);
   const [profileStats, setProfileStats] = useState(null);
   const [profileTab, setProfileTab] = useState('posts');
   const [profilePosts, setProfilePosts] = useState([]);
@@ -434,6 +445,22 @@ function SocialApp({ mode, onToggleMode }) {
 
   return (
     <Box sx={{ minHeight: '100dvh', bgcolor: 'background.default', pb: { xs: 11, md: 5 } }}>
+      {welcomeBird && (
+        <Box sx={{ position: 'fixed', inset: 0, zIndex: 2000, display: 'grid', placeItems: 'center', bgcolor: mode === 'dark' ? 'rgba(5,11,24,.55)' : 'rgba(255,255,255,.55)', backdropFilter: 'blur(6px)' }}>
+          <Stack spacing={1.6} alignItems="center">
+            <Box className="pipit-bird-wrap">
+              <Box component="img" src="/pipit-body.png" alt="" />
+              <Box component="img" src="/pipit-wing.png" alt="" className="pipit-bird-wing" />
+            </Box>
+            <Box className="pipit-loading-shadow" />
+            <Stack direction="row" spacing={0.9} sx={{ pt: 1 }}>
+              <Box className="pipit-loading-dot" sx={{ animationDelay: '0s' }} />
+              <Box className="pipit-loading-dot" sx={{ animationDelay: '.15s' }} />
+              <Box className="pipit-loading-dot" sx={{ animationDelay: '.3s' }} />
+            </Stack>
+          </Stack>
+        </Box>
+      )}
       <AppBar
         position="sticky"
         elevation={0}
