@@ -364,7 +364,10 @@ function SocialApp({ mode, onToggleMode }) {
     return (
       <Box sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', bgcolor: 'background.default' }}>
         <Stack spacing={1.6} alignItems="center">
-          <Box component="img" src="/pipit-bird.png" alt="" className="pipit-loading-bird" />
+          <Box className="pipit-bird-wrap">
+            <Box component="img" src="/pipit-body.png" alt="" />
+            <Box component="img" src="/pipit-wing.png" alt="" className="pipit-bird-wing" />
+          </Box>
           <Box className="pipit-loading-shadow" />
           <Stack direction="row" spacing={0.9} sx={{ pt: 1 }}>
             <Box className="pipit-loading-dot" sx={{ animationDelay: '0s' }} />
