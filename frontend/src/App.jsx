@@ -365,7 +365,7 @@ function SocialApp({ mode, onToggleMode }) {
       <Box sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', bgcolor: 'background.default' }}>
         <Stack spacing={2} alignItems="center">
           <CircularProgress />
-          <Typography color="text.secondary">Opening Mini Social...</Typography>
+          <Typography color="text.secondary">Opening PIPIT...</Typography>
         </Stack>
       </Box>
     );
@@ -438,9 +438,12 @@ function SocialApp({ mode, onToggleMode }) {
         }}
       >
         <Toolbar sx={{ maxWidth: 1180, width: '100%', mx: 'auto', px: { xs: 2, sm: 3 }, minHeight: { xs: 68, sm: 76 } }}>
-          <Typography variant="h4" sx={{ fontWeight: 950, letterSpacing: '-.04em', flexGrow: 1 }}>
-            Social
-          </Typography>
+          <Stack direction="row" spacing={1.2} alignItems="center" sx={{ flexGrow: 1 }}>
+            <Box component="img" src="/pipit-icon.png" alt="PIPIT logo" sx={{ width: 42, height: 42, borderRadius: '12px', display: 'block' }} />
+            <Typography variant="h4" sx={{ fontWeight: 950, letterSpacing: '-.02em' }}>
+              PIPIT
+            </Typography>
+          </Stack>
           <Stack direction="row" spacing={{ xs: 0.7, sm: 1.2 }} alignItems="center">
             <Chip
               icon={<StarIcon sx={{ color: '#facc15 !important' }} />}

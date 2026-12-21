@@ -78,21 +78,11 @@ export default function AuthPage() {
           }}
         >
           <Box sx={{ px: 3, pt: { xs: 4, sm: 5 }, pb: 3, textAlign: 'center', position: 'relative' }}>
-            <Stack direction="row" justifyContent="center" alignItems="flex-end" spacing={1.2} sx={{ mb: 2.5 }}>
-              <Box sx={{ width: 72, height: 72, borderRadius: '22px', bgcolor: '#fff7d6', display: 'grid', placeItems: 'center', transform: 'rotate(-6deg)', boxShadow: '0 14px 30px rgba(120,72,0,.18)' }}>
-                <PhotoCameraBackOutlinedIcon sx={{ fontSize: 38, color: '#2563eb' }} />
-              </Box>
-              <Box sx={{ width: 92, height: 92, borderRadius: '28px', bgcolor: '#0b1220', display: 'grid', placeItems: 'center', boxShadow: '0 18px 36px rgba(15,23,42,.28)' }}>
-                <GroupsIcon sx={{ fontSize: 54, color: '#facc15' }} />
-              </Box>
-              <Box sx={{ width: 72, height: 72, borderRadius: '22px', bgcolor: '#fff7d6', display: 'grid', placeItems: 'center', transform: 'rotate(6deg)', boxShadow: '0 14px 30px rgba(120,72,0,.18)' }}>
-                <FavoriteBorderIcon sx={{ fontSize: 38, color: '#db2777' }} />
-              </Box>
-            </Stack>
+            <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2.5 }}>
+              <Box component="img" src="/pipit-logo.png" alt="PIPIT logo" sx={{ width: { xs: 240, sm: 280 }, maxWidth: '80%', borderRadius: '24px', display: 'block', boxShadow: '0 18px 36px rgba(120,72,0,.22)' }} />
+            </Box>
             <Typography variant="h4" sx={{ fontWeight: 900, letterSpacing: '-.03em', lineHeight: 1.08, color: '#0f172a' }}>
-              A Community For
-              <br />
-              Everyday Moments
+              Post. Like. Earn Points.
             </Typography>
             <Typography sx={{ mt: 1.4, mx: 'auto', maxWidth: 430, fontWeight: 600, color: 'rgba(15,23,42,.78)' }}>
               Create a post, share a photo, and connect with everyone on the public social feed.
@@ -116,7 +106,7 @@ export default function AuthPage() {
             }}
           >
             <Typography variant="h5" sx={{ fontWeight: 900 }}>
-              {isRegister ? 'Create your account' : 'Login to Mini Social'}
+              {isRegister ? 'Create your account' : 'Login to PIPIT'}
             </Typography>
             <Typography sx={{ mt: 1, color: '#94a3b8', lineHeight: 1.55 }}>
               {isRegister

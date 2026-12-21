@@ -1,4 +1,4 @@
-# Mini Social Post Application
+# PIPIT — Mini Social Post Application
 
 A full-stack social feed inspired by the TaskPlanet app's Social page. Users can create an account, publish text and/or image posts, browse a public feed, follow authors, like posts, and comment. Like and comment updates appear instantly in the UI.
 

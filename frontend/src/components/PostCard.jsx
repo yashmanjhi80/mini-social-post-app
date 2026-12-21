@@ -87,7 +87,7 @@ export default function PostCard({
   async function sharePost() {
     const shareData = {
       title: `Post by @${post.username}`,
-      text: post.text || 'Check out this post on Mini Social',
+      text: post.text || 'Check out this post on PIPIT',
       url: window.location.href,
     };
     try {
