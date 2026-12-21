@@ -141,7 +141,7 @@ export default function AuthPage() {
                       fullWidth
                       autoComplete="name"
                       sx={fieldSx}
-                      InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="profile" size={26} /></InputAdornment> }}
+                      InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="profile" size={28} /></InputAdornment> }}
                     />
                     <TextField
                       label="Username"
@@ -152,7 +152,7 @@ export default function AuthPage() {
                       autoComplete="username"
                       helperText="Letters, numbers, dots and underscores"
                       sx={{ ...fieldSx, '& .MuiFormHelperText-root': { color: '#64748b', ml: 2 } }}
-                      InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="at" size={26} /></InputAdornment> }}
+                      InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="at" size={28} /></InputAdornment> }}
                     />
                   </>
                 )}
@@ -165,7 +165,7 @@ export default function AuthPage() {
                   fullWidth
                   autoComplete="email"
                   sx={fieldSx}
-                  InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="email" size={26} /></InputAdornment> }}
+                  InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="email" size={28} /></InputAdornment> }}
                 />
                 <TextField
                   label="Password"
@@ -177,7 +177,7 @@ export default function AuthPage() {
                   autoComplete={isRegister ? 'new-password' : 'current-password'}
                   inputProps={{ minLength: 6 }}
                   sx={fieldSx}
-                  InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="lock" size={26} /></InputAdornment> }}
+                  InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="lock" size={28} /></InputAdornment> }}
                 />
                 <Button
                   type="submit"
@@ -201,7 +201,7 @@ export default function AuthPage() {
             </Box>
 
             <Stack direction="row" alignItems="center" justifyContent="center" spacing={0.8} sx={{ mt: 2.2, color: '#34d399' }}>
-              <PipitIcon name="shield" size={20} />
+              <PipitIcon name="shield" size={22} />
               <Typography variant="body2" sx={{ fontWeight: 800 }}>
                 Secure password hashing • Fast • Simple
               </Typography>
@@ -222,15 +222,15 @@ export default function AuthPage() {
 
             <Stack direction="row" justifyContent="center" spacing={2} sx={{ mt: 2, color: '#64748b' }}>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <PipitIcon name="heart-outline" size={20} />
+                <PipitIcon name="heart-outline" size={22} />
                 <Typography variant="caption">Like</Typography>
               </Stack>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <PipitIcon name="comment" size={20} />
+                <PipitIcon name="comment" size={22} />
                 <Typography variant="caption">Comment</Typography>
               </Stack>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <PipitIcon name="group" size={20} />
+                <PipitIcon name="group" size={22} />
                 <Typography variant="caption">Connect</Typography>
               </Stack>
             </Stack>

@@ -375,9 +375,9 @@ function SocialApp({ mode, onToggleMode }) {
   if (!user) return <AuthPage />;
 
   const navItems = [
-    { value: 'home', label: 'Home', icon: <PipitIcon name="home" size={26} /> },
-    { value: 'leaders', label: 'Leader Board', icon: <PipitIcon name="trophy" size={26} /> },
-    { value: 'profile', label: 'Profile', icon: <PipitIcon name="profile" size={26} /> },
+    { value: 'home', label: 'Home', icon: <PipitIcon name="home" size={28} /> },
+    { value: 'leaders', label: 'Leader Board', icon: <PipitIcon name="trophy" size={28} /> },
+    { value: 'profile', label: 'Profile', icon: <PipitIcon name="profile" size={28} /> },
   ];
 
   function handleNav(value) {
@@ -392,7 +392,7 @@ function SocialApp({ mode, onToggleMode }) {
   const leadersCard = (
     <Paper elevation={0} sx={{ borderRadius: 4, p: 2, border: '1px solid', borderColor: 'divider' }}>
       <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
-        <PipitIcon name="trophy" size={26} />
+        <PipitIcon name="trophy" size={28} />
         <Typography variant="h6" sx={{ fontWeight: 900 }}>
           Leader Board
         </Typography>
@@ -458,17 +458,17 @@ function SocialApp({ mode, onToggleMode }) {
           </Box>
           <Stack direction="row" spacing={{ xs: 0.7, sm: 1.2 }} alignItems="center">
             <Chip
-              icon={<PipitIcon name="star" size={26} />}
+              icon={<PipitIcon name="star" size={28} />}
               label={points}
               sx={{ fontWeight: 950, bgcolor: 'action.hover', '& .MuiChip-label': { color: '#ef4444', fontSize: '1rem' } }}
             />
             <Chip
-              icon={<PipitIcon name="group" size={26} />}
+              icon={<PipitIcon name="group" size={28} />}
               label={`${user.following?.length || 0} following`}
               sx={{ display: { xs: 'none', sm: 'inline-flex' }, fontWeight: 900, bgcolor: 'action.hover' }}
             />
             <IconButton aria-label="Toggle theme" onClick={onToggleMode} sx={{ color: '#facc15' }}>
-              {mode === 'dark' ? <PipitIcon name="moon" size={26} /> : <PipitIcon name="sun" size={26} />}
+              {mode === 'dark' ? <PipitIcon name="moon" size={28} /> : <PipitIcon name="sun" size={28} />}
             </IconButton>
             <IconButton aria-label="Open profile menu" onClick={(event) => setProfileAnchor(event.currentTarget)} sx={{ p: 0.3 }}>
               <UserAvatar username={user.username} size={44} ring />
@@ -489,7 +489,7 @@ function SocialApp({ mode, onToggleMode }) {
                 setView('profile');
               }}
             >
-              <PipitIcon name="profile" size={26} sx={{ mr: 1 }} /> My posts
+              <PipitIcon name="profile" size={28} sx={{ mr: 1 }} /> My posts
             </MenuItem>
             <MenuItem
               onClick={() => {
@@ -497,7 +497,7 @@ function SocialApp({ mode, onToggleMode }) {
                 logout();
               }}
             >
-              <PipitIcon name="logout" size={26} sx={{ mr: 1 }} /> Logout
+              <PipitIcon name="logout" size={28} sx={{ mr: 1 }} /> Logout
             </MenuItem>
           </Menu>
         </Toolbar>
@@ -544,7 +544,7 @@ function SocialApp({ mode, onToggleMode }) {
                   {item.label}
                 </Button>
               ))}
-              <Button variant="contained" startIcon={<PipitIcon name="plus" size={26} />} onClick={() => setCreateOpen(true)} sx={{ mt: 1.5, py: 1.3, borderRadius: 999, fontWeight: 950 }}>
+              <Button variant="contained" startIcon={<PipitIcon name="plus" size={28} />} onClick={() => setCreateOpen(true)} sx={{ mt: 1.5, py: 1.3, borderRadius: 999, fontWeight: 950 }}>
                 Create post
               </Button>
             </Stack>
@@ -603,7 +603,7 @@ function SocialApp({ mode, onToggleMode }) {
                           <Typography color="text.secondary">Followers</Typography>
                         </Box>
                         <Paper elevation={0} sx={{ ml: 'auto', px: 2, py: 1.2, borderRadius: 3, bgcolor: 'action.hover', textAlign: 'center' }}>
-                          <PipitIcon name="star" size={26} />
+                          <PipitIcon name="star" size={28} />
                           <Typography variant="body2" sx={{ fontWeight: 900 }}>
                             Rank: {Math.max(1, leaders.findIndex((item) => item.username === user.username) + 1 || leaders.length + 1)}
                           </Typography>
@@ -646,7 +646,7 @@ function SocialApp({ mode, onToggleMode }) {
                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 3, py: 0.4 } }}
                       />
                       <IconButton aria-label="Search" sx={{ border: '2px solid #2f7bff', color: '#2f7bff', width: 48, height: 48 }}>
-                        <PipitIcon name="search" size={26} />
+                        <PipitIcon name="search" size={28} />
                       </IconButton>
                       <UserAvatar username={user.username} size={48} ring />
                     </Stack>
@@ -681,16 +681,16 @@ function SocialApp({ mode, onToggleMode }) {
                       <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 1.4 }}>
                         <Stack direction="row" alignItems="center" spacing={0.6}>
                           <IconButton aria-label="Add photo" onClick={() => setCreateOpen(true)} sx={{ color: '#2f7bff' }}>
-                            <PipitIcon name="camera" size={26} />
+                            <PipitIcon name="camera" size={28} />
                           </IconButton>
                           <IconButton aria-label="Add feeling" onClick={() => setCreateOpen(true)} sx={{ color: '#2f7bff' }}>
-                            <PipitIcon name="emoji" size={26} />
+                            <PipitIcon name="emoji" size={28} />
                           </IconButton>
-                          <Button startIcon={<PipitIcon name="megaphone" size={26} />} onClick={() => { setFeedCategory('promotion'); setCreateOpen(true); }} sx={{ color: '#2f7bff', fontWeight: 950 }}>
+                          <Button startIcon={<PipitIcon name="megaphone" size={28} />} onClick={() => { setFeedCategory('promotion'); setCreateOpen(true); }} sx={{ color: '#2f7bff', fontWeight: 950 }}>
                             Promote
                           </Button>
                           <Box sx={{ flex: 1 }} />
-                          <Button variant="outlined" startIcon={<PipitIcon name="send" size={26} />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3, py: 1, fontWeight: 950, color: 'text.primary', borderColor: 'text.secondary' }}>
+                          <Button variant="outlined" startIcon={<PipitIcon name="send" size={28} />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3, py: 1, fontWeight: 950, color: 'text.primary', borderColor: 'text.secondary' }}>
                             Post
                           </Button>
                         </Stack>
@@ -737,7 +737,7 @@ function SocialApp({ mode, onToggleMode }) {
                                 onClick={() => setDismissedSuggestions((current) => [...current, suggestion.username])}
                                 sx={{ position: 'absolute', top: 6, right: 6, bgcolor: '#fff', color: '#111827', width: 28, height: 28 }}
                               >
-                                <PipitIcon name="close" size={20} />
+                                <PipitIcon name="close" size={22} />
                               </IconButton>
                               <Box sx={{ display: 'flex', justifyContent: 'center' }}>
                                 <UserAvatar username={suggestion.username} size={68} ring />
@@ -773,7 +773,7 @@ function SocialApp({ mode, onToggleMode }) {
                     severity="error"
                     sx={{ mb: 2, borderRadius: 3 }}
                     action={
-                      <Button color="inherit" size="small" startIcon={<PipitIcon name="refresh" size={26} />} onClick={loadFirstPage}>
+                      <Button color="inherit" size="small" startIcon={<PipitIcon name="refresh" size={28} />} onClick={loadFirstPage}>
                         Retry
                       </Button>
                     }
@@ -809,7 +809,7 @@ function SocialApp({ mode, onToggleMode }) {
                     <Typography color="text.secondary" sx={{ mt: 0.8, mb: 2.5 }}>
                       Add text, a photo, or both. Neither one is mandatory on its own.
                     </Typography>
-                    <Button variant="contained" startIcon={<PipitIcon name="plus" size={26} />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3 }}>
+                    <Button variant="contained" startIcon={<PipitIcon name="plus" size={28} />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3 }}>
                       Create post
                     </Button>
                   </Paper>
@@ -837,7 +837,7 @@ function SocialApp({ mode, onToggleMode }) {
                   <Box ref={loadMoreRef} sx={{ textAlign: 'center', py: 3 }}>
                     {hasMore ? (
                       <Button variant="outlined" onClick={loadMore} disabled={loadingMore} sx={{ borderRadius: 999, px: 3 }}>
-                        {loadingMore ? <CircularProgress size={20} sx={{ mr: 1 }} /> : null}
+                        {loadingMore ? <CircularProgress size={22} sx={{ mr: 1 }} /> : null}
                         {loadingMore ? 'Loading more...' : 'Load more posts'}
                       </Button>
                     ) : (

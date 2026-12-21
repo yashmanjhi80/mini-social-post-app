@@ -92,7 +92,7 @@ export default function CreatePostDialog({ open, user, onClose, onCreate }) {
       <DialogTitle sx={{ fontWeight: 900, pr: 7 }}>
         Create post
         <IconButton aria-label="Close" onClick={onClose} disabled={loading} sx={{ position: 'absolute', right: 12, top: 12 }}>
-          <PipitIcon name="close" size={26} />
+          <PipitIcon name="close" size={28} />
         </IconButton>
       </DialogTitle>
       <Box component="form" onSubmit={submit}>
@@ -134,7 +134,7 @@ export default function CreatePostDialog({ open, user, onClose, onCreate }) {
 
           <input ref={fileInputRef} type="file" accept="image/*" hidden onChange={chooseImage} />
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.2} sx={{ mt: 1.5 }}>
-            <Button variant="outlined" startIcon={<PipitIcon name="image" size={26} />} onClick={() => fileInputRef.current?.click()} sx={{ borderRadius: 999, textTransform: 'none', fontWeight: 800 }}>
+            <Button variant="outlined" startIcon={<PipitIcon name="image" size={28} />} onClick={() => fileInputRef.current?.click()} sx={{ borderRadius: 999, textTransform: 'none', fontWeight: 800 }}>
               Upload image
             </Button>
             <Typography variant="body2" color="text.secondary" sx={{ alignSelf: 'center' }}>
@@ -152,7 +152,7 @@ export default function CreatePostDialog({ open, user, onClose, onCreate }) {
             placeholder="Or paste an image URL"
             fullWidth
             sx={{ mt: 2, '& .MuiOutlinedInput-root': { borderRadius: 999 } }}
-            InputProps={{ startAdornment: <PipitIcon name="link" size={26} sx={{ mr: 1 }} /> }}
+            InputProps={{ startAdornment: <PipitIcon name="link" size={28} sx={{ mr: 1 }} /> }}
           />
 
           {preview && (
@@ -167,7 +167,7 @@ export default function CreatePostDialog({ open, user, onClose, onCreate }) {
                 }}
                 sx={{ position: 'absolute', top: 10, right: 10, bgcolor: 'rgba(0,0,0,.65)', color: '#fff', '&:hover': { bgcolor: 'rgba(0,0,0,.8)' } }}
               >
-                <PipitIcon name="close" size={26} />
+                <PipitIcon name="close" size={28} />
               </IconButton>
             </Box>
           )}
