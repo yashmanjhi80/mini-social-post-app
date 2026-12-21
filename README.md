@@ -4,9 +4,9 @@ A full-stack social feed inspired by the TaskPlanet app's Social page. Users can
 
 ## Live links
 
-- Frontend (Vercel): _add after deployment_
-- Backend (Render): _add after deployment_
-- GitHub repository: _add after publishing_
+- Frontend (Vercel): https://mini-social-post-app-green.vercel.app
+- Backend (Render): https://mini-social-post-api.onrender.com (health: https://mini-social-post-api.onrender.com/api/health)
+- GitHub repository: https://github.com/yashmanjhi80/mini-social-post-app
 
 ## Screenshots
 
