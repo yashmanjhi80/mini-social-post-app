@@ -1,3 +1,4 @@
+import PipitIcon from './PipitIcon';
 import { useMemo, useState } from 'react';
 import {
   Box,
@@ -20,16 +21,6 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import RocketLaunchOutlinedIcon from '@mui/icons-material/RocketLaunchOutlined';
-import DiamondOutlinedIcon from '@mui/icons-material/DiamondOutlined';
-import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
-import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
-import SendIcon from '@mui/icons-material/Send';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import UserAvatar, { timeAgo } from './UserAvatar';
 
 /**
@@ -117,7 +108,7 @@ export default function PostCard({
     >
       <Box sx={{ px: { xs: 2, sm: 2.5 }, pt: 2 }}>
         <Stack direction="row" spacing={0.8} alignItems="center" sx={{ color: 'text.secondary', mb: 1.6 }}>
-          <RocketLaunchOutlinedIcon fontSize="small" />
+          <PipitIcon name="rocket" size={20} />
           <Typography variant="body2" sx={{ fontWeight: 800 }}>
             {isBoosted ? 'Boosted' : 'Community post'}
           </Typography>
@@ -131,7 +122,7 @@ export default function PostCard({
                 {post.authorName || post.username}
               </Typography>
               <Chip
-                icon={<DiamondOutlinedIcon sx={{ fontSize: 16 }} />}
+                icon={<PipitIcon name="diamond" size={22} />}
                 label={`${authorLevel.number} ${authorLevel.label}`}
                 size="small"
                 sx={{
@@ -168,7 +159,7 @@ export default function PostCard({
             </Button>
           )}
           <IconButton aria-label="Post options" onClick={(event) => setMenuAnchor(event.currentTarget)} sx={{ mt: -0.4 }}>
-            <MoreHorizIcon />
+            <PipitIcon name="more" size={26} />
           </IconButton>
           <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>
             <MenuItem
@@ -187,7 +178,7 @@ export default function PostCard({
                 }}
                 sx={{ color: 'error.main' }}
               >
-                <DeleteOutlineIcon fontSize="small" sx={{ mr: 1 }} /> Delete post
+                <PipitIcon name="delete" size={20} sx={{ mr: 1 }} /> Delete post
               </MenuItem>
             )}
           </Menu>
@@ -238,7 +229,7 @@ export default function PostCard({
           }}
         >
           <Stack direction="row" spacing={0.8} alignItems="center" sx={{ minWidth: 0 }}>
-            <AutoAwesomeIcon fontSize="small" />
+            <PipitIcon name="sparkles" size={20} />
             <Typography variant="body2" sx={{ fontWeight: 900 }} noWrap>
               Like + Comment to earn +5 Pts
             </Typography>
@@ -264,7 +255,7 @@ export default function PostCard({
               onClick={() => onLike(post)}
               sx={{ color: post.likedByMe ? '#f43f5e' : 'text.secondary' }}
             >
-              {post.likedByMe ? <FavoriteIcon /> : <FavoriteBorderIcon />}
+              {post.likedByMe ? <PipitIcon name="heart-filled" size={26} /> : <PipitIcon name="heart-outline" size={26} />}
             </IconButton>
             <Typography sx={{ fontWeight: 900, minWidth: 18 }}>{post.likeCount}</Typography>
             <Chip label="+5" size="small" sx={{ height: 24, bgcolor: 'rgba(219,39,119,.18)', color: '#f472b6', fontWeight: 900 }} />
@@ -272,14 +263,14 @@ export default function PostCard({
 
           <Stack direction="row" alignItems="center" spacing={0.4}>
             <IconButton aria-label="View comments" onClick={() => setCommentsOpen((open) => !open)} sx={{ color: 'text.secondary' }}>
-              <ChatBubbleOutlineIcon />
+              <PipitIcon name="comment" size={26} />
             </IconButton>
             <Typography sx={{ fontWeight: 900, minWidth: 18 }}>{post.commentCount}</Typography>
             <Chip label="+5" size="small" sx={{ height: 24, bgcolor: 'rgba(124,58,237,.22)', color: '#c4b5fd', fontWeight: 900 }} />
           </Stack>
 
           <IconButton aria-label="Share post" onClick={sharePost} sx={{ color: 'text.secondary' }}>
-            <ShareOutlinedIcon />
+            <PipitIcon name="share" size={26} />
           </IconButton>
         </Stack>
       </Box>
@@ -353,7 +344,7 @@ export default function PostCard({
                 aria-label="Send comment"
                 sx={{ bgcolor: 'primary.main', color: '#fff', '&:hover': { bgcolor: 'primary.dark' }, '&.Mui-disabled': { bgcolor: 'action.disabledBackground' } }}
               >
-                <SendIcon fontSize="small" />
+                <PipitIcon name="send" size={20} />
               </IconButton>
             </Stack>
             <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1.2 }}>

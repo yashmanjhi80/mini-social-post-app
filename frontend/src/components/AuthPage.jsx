@@ -1,3 +1,4 @@
+import PipitIcon from './PipitIcon';
 import { useState } from 'react';
 import {
   Alert,
@@ -11,15 +12,6 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
-import AlternateEmailIcon from '@mui/icons-material/AlternateEmail';
-import GroupsIcon from '@mui/icons-material/Groups';
-import PhotoCameraBackOutlinedIcon from '@mui/icons-material/PhotoCameraBackOutlined';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
-import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import { useAuth } from '../context/AuthContext';
 
 const fieldSx = {
@@ -149,7 +141,7 @@ export default function AuthPage() {
                       fullWidth
                       autoComplete="name"
                       sx={fieldSx}
-                      InputProps={{ startAdornment: <InputAdornment position="start"><PersonOutlineIcon sx={{ color: '#94a3b8' }} /></InputAdornment> }}
+                      InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="profile" size={26} /></InputAdornment> }}
                     />
                     <TextField
                       label="Username"
@@ -160,7 +152,7 @@ export default function AuthPage() {
                       autoComplete="username"
                       helperText="Letters, numbers, dots and underscores"
                       sx={{ ...fieldSx, '& .MuiFormHelperText-root': { color: '#64748b', ml: 2 } }}
-                      InputProps={{ startAdornment: <InputAdornment position="start"><AlternateEmailIcon sx={{ color: '#94a3b8' }} /></InputAdornment> }}
+                      InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="at" size={26} /></InputAdornment> }}
                     />
                   </>
                 )}
@@ -173,7 +165,7 @@ export default function AuthPage() {
                   fullWidth
                   autoComplete="email"
                   sx={fieldSx}
-                  InputProps={{ startAdornment: <InputAdornment position="start"><EmailOutlinedIcon sx={{ color: '#94a3b8' }} /></InputAdornment> }}
+                  InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="email" size={26} /></InputAdornment> }}
                 />
                 <TextField
                   label="Password"
@@ -185,7 +177,7 @@ export default function AuthPage() {
                   autoComplete={isRegister ? 'new-password' : 'current-password'}
                   inputProps={{ minLength: 6 }}
                   sx={fieldSx}
-                  InputProps={{ startAdornment: <InputAdornment position="start"><LockOutlinedIcon sx={{ color: '#94a3b8' }} /></InputAdornment> }}
+                  InputProps={{ startAdornment: <InputAdornment position="start"><PipitIcon name="lock" size={26} /></InputAdornment> }}
                 />
                 <Button
                   type="submit"
@@ -209,7 +201,7 @@ export default function AuthPage() {
             </Box>
 
             <Stack direction="row" alignItems="center" justifyContent="center" spacing={0.8} sx={{ mt: 2.2, color: '#34d399' }}>
-              <VerifiedUserOutlinedIcon fontSize="small" />
+              <PipitIcon name="shield" size={20} />
               <Typography variant="body2" sx={{ fontWeight: 800 }}>
                 Secure password hashing • Fast • Simple
               </Typography>
@@ -230,15 +222,15 @@ export default function AuthPage() {
 
             <Stack direction="row" justifyContent="center" spacing={2} sx={{ mt: 2, color: '#64748b' }}>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <FavoriteBorderIcon fontSize="small" />
+                <PipitIcon name="heart-outline" size={20} />
                 <Typography variant="caption">Like</Typography>
               </Stack>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <ChatBubbleOutlineIcon fontSize="small" />
+                <PipitIcon name="comment" size={20} />
                 <Typography variant="caption">Comment</Typography>
               </Stack>
               <Stack direction="row" spacing={0.5} alignItems="center">
-                <GroupsIcon fontSize="small" />
+                <PipitIcon name="group" size={20} />
                 <Typography variant="caption">Connect</Typography>
               </Stack>
             </Stack>
