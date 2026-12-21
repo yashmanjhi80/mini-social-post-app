@@ -917,7 +917,7 @@ function SocialApp({ mode, onToggleMode }) {
         >
           <BottomNavigation
             showLabels
-            value={view}
+            value={view === 'social' ? 'home' : view}
             onChange={(_event, value) => handleNav(value)}
             sx={{ bgcolor: 'transparent', height: 72, '& .MuiBottomNavigationAction-label': { fontSize: '.72rem', fontWeight: 800 } }}
           >
