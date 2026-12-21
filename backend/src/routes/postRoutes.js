@@ -48,23 +48,54 @@ router.get('/', optionalAuth, async (req, res, next) => {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
     const limit = Math.min(20, Math.max(1, Number.parseInt(req.query.limit, 10) || 10));
     const query = String(req.query.q || '').trim();
+    const sort = String(req.query.sort || 'latest');
+    const category = String(req.query.category || 'all');
+    const author = String(req.query.author || '').trim().toLowerCase();
+    const likedBy = String(req.query.likedBy || '').trim().toLowerCase();
+    const commentedBy = String(req.query.commentedBy || '').trim().toLowerCase();
 
-    const filter = query
-      ? {
-          $or: [
-            { text: { $regex: escapeRegex(query), $options: 'i' } },
-            { username: { $regex: escapeRegex(query), $options: 'i' } },
-          ],
-        }
-      : {};
+    const filter = {};
+    if (query) {
+      filter.$or = [
+        { text: { $regex: escapeRegex(query), $options: 'i' } },
+        { username: { $regex: escapeRegex(query), $options: 'i' } },
+        { authorName: { $regex: escapeRegex(query), $options: 'i' } },
+      ];
+    }
+    if (category === 'promotion' || category === 'general') filter.category = category;
+    if (author) filter.username = author;
+    if (likedBy) filter['likes.username'] = likedBy;
+    if (commentedBy) filter['comments.username'] = commentedBy;
+    if (sort === 'foryou' && req.user) {
+      const names = [...(req.user.following || []).map((item) => item.username), req.user.username];
+      filter.username = { $in: names };
+    }
 
-    const [posts, total] = await Promise.all([
-      Post.find(filter)
-        .sort({ createdAt: -1 })
-        .skip((page - 1) * limit)
-        .limit(limit),
+    const sortStage =
+      sort === 'liked'
+        ? { likeCount: -1, createdAt: -1 }
+        : sort === 'commented'
+          ? { commentCount: -1, createdAt: -1 }
+          : { createdAt: -1 };
+
+    // Aggregation lets MongoDB sort by embedded like/comment counts before
+    // skip/limit, so pagination stays efficient instead of sorting in Node.
+    const [postDocs, total] = await Promise.all([
+      Post.aggregate([
+        { $match: filter },
+        {
+          $addFields: {
+            likeCount: { $size: '$likes' },
+            commentCount: { $size: '$comments' },
+          },
+        },
+        { $sort: sortStage },
+        { $skip: (page - 1) * limit },
+        { $limit: limit },
+      ]),
       Post.countDocuments(filter),
     ]);
+    const posts = postDocs.map((doc) => new Post(doc));
 
     return res.json({
       posts: posts.map((post) => post.toFeedJSON(req.user?._id)),
@@ -101,9 +132,12 @@ router.post('/', requireAuth, upload.single('image'), async (req, res, next) => 
       return res.status(400).json({ message: 'Add text, an image, or both' });
     }
 
+    const category = req.body.category === 'promotion' ? 'promotion' : 'general';
     const post = await Post.create({
       author: req.user._id,
       username: req.user.username,
+      authorName: req.user.name,
+      category,
       text,
       image,
     });

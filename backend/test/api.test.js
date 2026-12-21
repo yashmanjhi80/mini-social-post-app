@@ -86,6 +86,20 @@ test('auth, post, pagination, like, comment and follow flow', async () => {
   assert.equal(commented.body.post.commentCount, 1);
   assert.equal(commented.body.post.comments[0].username, 'priya');
 
+  // Category filter + Most Liked sorting use the same paginated endpoint.
+  const promotions = await request(app).get('/api/posts?category=promotion').expect(200);
+  assert.equal(promotions.body.pagination.total, 0);
+  const mostLiked = await request(app).get('/api/posts?sort=liked&limit=1').expect(200);
+  assert.equal(mostLiked.body.posts[0].id, textPost.body.post.id);
+
+  const stats = await request(app)
+    .get('/api/auth/stats/yash')
+    .set('Authorization', `Bearer ${first.body.token}`)
+    .expect(200);
+  assert.equal(stats.body.profile.posts, 1);
+  assert.equal(stats.body.profile.likesReceived, 1);
+  assert.equal(stats.body.profile.commentsReceived, 1);
+
   const followed = await request(app)
     .post('/api/auth/follow/yash')
     .set('Authorization', `Bearer ${second.body.token}`)

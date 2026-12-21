@@ -11,6 +11,8 @@ import {
   IconButton,
   Stack,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
@@ -23,6 +25,7 @@ const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 /** Create-post sheet. Text and image are each optional, but one is required. */
 export default function CreatePostDialog({ open, user, onClose, onCreate }) {
   const [text, setText] = useState('');
+  const [category, setCategory] = useState('general');
   const [imageFile, setImageFile] = useState(null);
   const [imageUrl, setImageUrl] = useState('');
   const [preview, setPreview] = useState('');
@@ -33,6 +36,7 @@ export default function CreatePostDialog({ open, user, onClose, onCreate }) {
   useEffect(() => {
     if (!open) {
       setText('');
+      setCategory('general');
       setImageFile(null);
       setImageUrl('');
       setPreview('');
@@ -73,6 +77,7 @@ export default function CreatePostDialog({ open, user, onClose, onCreate }) {
     try {
       const formData = new FormData();
       formData.append('text', text.trim());
+      formData.append('category', category);
       if (imageFile) formData.append('image', imageFile);
       else if (imageUrl.trim()) formData.append('imageUrl', imageUrl.trim());
       await onCreate(formData);
@@ -105,6 +110,17 @@ export default function CreatePostDialog({ open, user, onClose, onCreate }) {
           </Stack>
 
           {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
+
+          <ToggleButtonGroup
+            exclusive
+            fullWidth
+            value={category}
+            onChange={(_event, value) => value && setCategory(value)}
+            sx={{ mb: 2, '& .MuiToggleButton-root': { borderRadius: 999, textTransform: 'none', fontWeight: 900 } }}
+          >
+            <ToggleButton value="general">All Posts</ToggleButton>
+            <ToggleButton value="promotion">Promotions</ToggleButton>
+          </ToggleButtonGroup>
 
           <TextField
             value={text}

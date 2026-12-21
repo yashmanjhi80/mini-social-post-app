@@ -27,9 +27,13 @@ export const api = {
   login: (payload) => request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
   me: () => request('/auth/me'),
   toggleFollow: (username) => request(`/auth/follow/${encodeURIComponent(username)}`, { method: 'POST' }),
-  getPosts: ({ page = 1, limit = 10, q = '' } = {}) => {
-    const params = new URLSearchParams({ page, limit });
+  getProfileStats: (username) => request(`/auth/stats/${encodeURIComponent(username)}`),
+  getPosts: ({ page = 1, limit = 10, q = '', sort = 'latest', category = 'all', author = '', likedBy = '', commentedBy = '' } = {}) => {
+    const params = new URLSearchParams({ page, limit, sort, category });
     if (q.trim()) params.set('q', q.trim());
+    if (author) params.set('author', author);
+    if (likedBy) params.set('likedBy', likedBy);
+    if (commentedBy) params.set('commentedBy', commentedBy);
     return request(`/posts?${params.toString()}`);
   },
   createPost: (formData) => request('/posts', { method: 'POST', body: formData }),

@@ -1,6 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const Post = require('../models/Post');
 const { requireAuth } = require('../middleware/auth');
 const { signToken } = require('../utils/token');
 
@@ -59,6 +60,48 @@ router.post('/login', async (req, res, next) => {
 
 router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user.toPublicJSON() });
+});
+
+// Profile header stats: earned points, followers/following, post activity.
+router.get('/stats/:username', requireAuth, async (req, res, next) => {
+  try {
+    const username = String(req.params.username || '').trim().toLowerCase();
+    const profile = await User.findOne({ username });
+    if (!profile) return res.status(404).json({ message: 'User not found' });
+
+    const [followers, activity] = await Promise.all([
+      User.countDocuments({ 'following.username': username }),
+      Post.aggregate([
+        { $match: { username } },
+        {
+          $group: {
+            _id: null,
+            posts: { $sum: 1 },
+            likesReceived: { $sum: { $size: '$likes' } },
+            commentsReceived: { $sum: { $size: '$comments' } },
+          },
+        },
+      ]),
+    ]);
+    const stats = activity[0] || { posts: 0, likesReceived: 0, commentsReceived: 0 };
+    const points = 50 + stats.posts * 10 + stats.likesReceived * 5 + stats.commentsReceived * 5;
+
+    return res.json({
+      profile: {
+        name: profile.name,
+        username: profile.username,
+        joinedAt: profile.createdAt,
+        following: profile.following.length,
+        followers,
+        posts: stats.posts,
+        likesReceived: stats.likesReceived,
+        commentsReceived: stats.commentsReceived,
+        points,
+      },
+    });
+  } catch (error) {
+    return next(error);
+  }
 });
 
 // Toggle follow for the Follow button shown on each post card.

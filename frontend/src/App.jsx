@@ -36,7 +36,9 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import AddIcon from '@mui/icons-material/Add';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import CloseIcon from '@mui/icons-material/Close';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import GroupsIcon from '@mui/icons-material/Groups';
@@ -44,9 +46,12 @@ import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import LogoutIcon from '@mui/icons-material/Logout';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import PhotoCameraOutlinedIcon from '@mui/icons-material/PhotoCameraOutlined';
 import PublicIcon from '@mui/icons-material/Public';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import SearchIcon from '@mui/icons-material/Search';
+import SendIcon from '@mui/icons-material/Send';
+import SentimentSatisfiedAltOutlinedIcon from '@mui/icons-material/SentimentSatisfiedAltOutlined';
 import StarIcon from '@mui/icons-material/Star';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { api } from './services/api';
@@ -99,6 +104,13 @@ function SocialApp({ mode, onToggleMode }) {
   const [error, setError] = useState('');
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
+  const [feedSort, setFeedSort] = useState('latest');
+  const [feedCategory, setFeedCategory] = useState('all');
+  const [dismissedSuggestions, setDismissedSuggestions] = useState([]);
+  const [profileStats, setProfileStats] = useState(null);
+  const [profileTab, setProfileTab] = useState('posts');
+  const [profilePosts, setProfilePosts] = useState([]);
+  const [profileLoading, setProfileLoading] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const [profileAnchor, setProfileAnchor] = useState(null);
@@ -110,7 +122,7 @@ function SocialApp({ mode, onToggleMode }) {
     setLoading(true);
     setError('');
     try {
-      const data = await api.getPosts({ page: 1, limit: PAGE_SIZE, q: search });
+      const data = await api.getPosts({ page: 1, limit: PAGE_SIZE, q: search, sort: feedSort, category: feedCategory });
       setPosts(data.posts);
       setPage(1);
       setHasMore(data.pagination.hasMore);
@@ -120,11 +132,39 @@ function SocialApp({ mode, onToggleMode }) {
     } finally {
       setLoading(false);
     }
-  }, [search, user]);
+  }, [feedCategory, feedSort, search, user]);
 
   useEffect(() => {
     loadFirstPage();
   }, [loadFirstPage]);
+
+  // Profile header + tabs use real counts from MongoDB, not loaded-feed guesses.
+  useEffect(() => {
+    if (!user || view !== 'profile') return;
+    let cancelled = false;
+    setProfileLoading(true);
+    const query =
+      profileTab === 'liked'
+        ? { likedBy: user.username }
+        : profileTab === 'commented'
+          ? { commentedBy: user.username }
+          : { author: user.username };
+    Promise.all([api.getProfileStats(user.username), api.getPosts({ page: 1, limit: 20, ...query })])
+      .then(([statsData, postsData]) => {
+        if (cancelled) return;
+        setProfileStats(statsData.profile);
+        setProfilePosts(postsData.posts);
+      })
+      .catch((err) => {
+        if (!cancelled) setNotice(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setProfileLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [profileTab, user, view]);
 
   // Small debounce keeps search responsive without calling the API per keystroke.
   useEffect(() => {
@@ -137,7 +177,7 @@ function SocialApp({ mode, onToggleMode }) {
     setLoadingMore(true);
     try {
       const nextPage = page + 1;
-      const data = await api.getPosts({ page: nextPage, limit: PAGE_SIZE, q: search });
+      const data = await api.getPosts({ page: nextPage, limit: PAGE_SIZE, q: search, sort: feedSort, category: feedCategory });
       setPosts((current) => {
         const known = new Set(current.map((post) => post.id));
         return [...current, ...data.posts.filter((post) => !known.has(post.id))];
@@ -150,7 +190,7 @@ function SocialApp({ mode, onToggleMode }) {
     } finally {
       setLoadingMore(false);
     }
-  }, [hasMore, loading, loadingMore, page, search]);
+  }, [feedCategory, feedSort, hasMore, loading, loadingMore, page, search]);
 
   // Infinite-scroll trigger; the visible button below is a reliable fallback.
   useEffect(() => {
@@ -186,7 +226,7 @@ function SocialApp({ mode, onToggleMode }) {
   const leaders = useMemo(() => {
     const score = new Map();
     posts.forEach((post) => {
-      const current = score.get(post.username) || { username: post.username, posts: 0, likes: 0, comments: 0 };
+      const current = score.get(post.username) || { username: post.username, name: post.authorName || post.username, posts: 0, likes: 0, comments: 0 };
       current.posts += 1;
       current.likes += post.likeCount;
       current.comments += post.commentCount;
@@ -198,10 +238,26 @@ function SocialApp({ mode, onToggleMode }) {
       .slice(0, 5);
   }, [posts]);
 
-  const visiblePosts = view === 'profile' ? ownPosts : posts;
+  const visiblePosts = view === 'profile' ? profilePosts : posts;
+  const suggestedUsers = leaders
+    .filter((leader) => leader.username !== user?.username)
+    .filter((leader) => !(user?.following || []).includes(leader.username))
+    .filter((leader) => !dismissedSuggestions.includes(leader.username))
+    .slice(0, 4);
+
+  function levelForUsername(username) {
+    const leader = leaders.find((item) => item.username === username);
+    const score = leader?.points || 0;
+    if (score >= 120) return { number: 5, label: 'Diamond' };
+    if (score >= 80) return { number: 4, label: 'Platinum' };
+    if (score >= 45) return { number: 3, label: 'Gold' };
+    if (score >= 20) return { number: 2, label: 'Silver' };
+    return { number: 1, label: 'Member' };
+  }
 
   function replacePost(updatedPost) {
     setPosts((current) => current.map((post) => (post.id === updatedPost.id ? updatedPost : post)));
+    setProfilePosts((current) => current.map((post) => (post.id === updatedPost.id ? updatedPost : post)));
   }
 
   async function handleLike(post) {
@@ -276,12 +332,14 @@ function SocialApp({ mode, onToggleMode }) {
 
   async function handleCreate(formData) {
     const data = await api.createPost(formData);
-    if (!search) {
+    if (!search && feedSort === 'latest' && (feedCategory === 'all' || feedCategory === data.post.category)) {
       setPosts((current) => [data.post, ...current]);
       setTotalPosts((count) => count + 1);
     } else {
       setSearchInput('');
       setSearch('');
+      setFeedSort('latest');
+      setFeedCategory('all');
     }
     setView('social');
     setNotice('Your post is live');
@@ -292,6 +350,7 @@ function SocialApp({ mode, onToggleMode }) {
     try {
       await api.deletePost(deleteTarget.id);
       setPosts((current) => current.filter((post) => post.id !== deleteTarget.id));
+      setProfilePosts((current) => current.filter((post) => post.id !== deleteTarget.id));
       setTotalPosts((count) => Math.max(0, count - 1));
       setNotice('Post deleted');
     } catch (err) {
@@ -493,65 +552,201 @@ function SocialApp({ mode, onToggleMode }) {
             ) : (
               <>
                 {view === 'profile' && (
-                  <Paper elevation={0} sx={{ borderRadius: 4, p: 2.5, mb: 2.5, border: '1px solid', borderColor: 'divider' }}>
-                    <Stack direction="row" spacing={2} alignItems="center">
-                      <UserAvatar username={user.username} size={72} ring />
-                      <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="h5" sx={{ fontWeight: 950 }}>
-                          {user.name}
-                        </Typography>
-                        <Typography color="text.secondary">@{user.username}</Typography>
-                        <Stack direction="row" spacing={1} sx={{ mt: 1 }} flexWrap="wrap" useFlexGap>
-                          <Chip label={`${ownPosts.length} loaded posts`} size="small" />
-                          <Chip label={`${points} points`} size="small" color="warning" />
-                          <Chip label={`${user.following?.length || 0} following`} size="small" />
-                        </Stack>
+                  <Paper elevation={0} sx={{ borderRadius: 4, mb: 2.5, border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
+                    <Box sx={{ height: 110, background: 'linear-gradient(120deg,#f8fafc 0%,#dbeafe 45%,#facc15 100%)' }} />
+                    <Box sx={{ px: 2.5, pb: 2.5 }}>
+                      <Box sx={{ mt: -7, mb: 1.5 }}>
+                        <UserAvatar username={user.username} size={112} ring />
                       </Box>
-                    </Stack>
+                      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" spacing={1}>
+                        <Box>
+                          <Typography variant="h5" sx={{ fontWeight: 950 }}>
+                            {user.name}
+                          </Typography>
+                          <Chip label={`${levelForUsername(user.username).number} ${levelForUsername(user.username).label}`} size="small" sx={{ mt: 0.8, bgcolor: 'rgba(37,99,235,.14)', color: '#60a5fa', fontWeight: 900 }} />
+                          <Typography color="text.secondary" sx={{ mt: 0.8 }}>
+                            @{user.username}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            Joined {profileStats?.joinedAt ? new Date(profileStats.joinedAt).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : 'recently'}
+                          </Typography>
+                        </Box>
+                        <Box sx={{ textAlign: { xs: 'left', sm: 'right' } }}>
+                          <Typography color="text.secondary">Earned Points</Typography>
+                          <Typography variant="h5" sx={{ fontWeight: 950, color: '#2f7bff' }}>
+                            {(profileStats?.points ?? points).toLocaleString()}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                      <Stack direction="row" spacing={4} sx={{ mt: 2.5 }} alignItems="center">
+                        <Box>
+                          <Typography variant="h6" sx={{ fontWeight: 950 }}>{profileStats?.following ?? user.following?.length ?? 0}</Typography>
+                          <Typography color="text.secondary">Following</Typography>
+                        </Box>
+                        <Box>
+                          <Typography variant="h6" sx={{ fontWeight: 950 }}>{profileStats?.followers ?? 0}</Typography>
+                          <Typography color="text.secondary">Followers</Typography>
+                        </Box>
+                        <Paper elevation={0} sx={{ ml: 'auto', px: 2, py: 1.2, borderRadius: 3, bgcolor: 'action.hover', textAlign: 'center' }}>
+                          <StarIcon sx={{ color: '#facc15' }} />
+                          <Typography variant="body2" sx={{ fontWeight: 900 }}>
+                            Rank: {Math.max(1, leaders.findIndex((item) => item.username === user.username) + 1 || leaders.length + 1)}
+                          </Typography>
+                        </Paper>
+                      </Stack>
+                      <Stack direction="row" spacing={1} sx={{ mt: 2.5, overflowX: 'auto', pb: 0.5 }}>
+                        {[
+                          ['posts', `Posts (${profileStats?.posts ?? 0})`],
+                          ['liked', 'Liked'],
+                          ['commented', 'Commented'],
+                        ].map(([value, label]) => (
+                          <Button
+                            key={value}
+                            onClick={() => setProfileTab(value)}
+                            sx={{
+                              flexShrink: 0,
+                              borderRadius: 999,
+                              fontWeight: 950,
+                              color: profileTab === value ? '#2f7bff' : 'text.secondary',
+                              borderBottom: profileTab === value ? '3px solid #2f7bff' : '3px solid transparent',
+                            }}
+                          >
+                            {label}
+                          </Button>
+                        ))}
+                      </Stack>
+                    </Box>
                   </Paper>
                 )}
 
                 {view === 'social' && (
-                  <Paper elevation={0} sx={{ borderRadius: 4, p: 2, mb: 2.5, border: '1px solid', borderColor: 'divider' }}>
-                    <Stack direction="row" spacing={1.5} alignItems="center">
-                      <UserAvatar username={user.username} size={46} ring />
+                  <>
+                    <Stack direction="row" spacing={1.2} alignItems="center" sx={{ mb: 2 }}>
+                      <TextField
+                        value={searchInput}
+                        onChange={(event) => setSearchInput(event.target.value)}
+                        placeholder="Search promotions, users, posts..."
+                        size="small"
+                        fullWidth
+                        sx={{ '& .MuiOutlinedInput-root': { borderRadius: 3, py: 0.4 } }}
+                      />
+                      <IconButton aria-label="Search" sx={{ border: '2px solid #2f7bff', color: '#2f7bff', width: 48, height: 48 }}>
+                        <SearchIcon />
+                      </IconButton>
+                      <UserAvatar username={user.username} size={48} ring />
+                    </Stack>
+
+                    <Paper elevation={0} sx={{ borderRadius: 4, p: 2.2, mb: 2.2, border: '1px solid', borderColor: 'divider' }}>
+                      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ xs: 'stretch', sm: 'center' }} justifyContent="space-between">
+                        <Typography variant="h5" sx={{ fontWeight: 950 }}>
+                          Create Post
+                        </Typography>
+                        <Stack direction="row" sx={{ bgcolor: 'action.hover', borderRadius: 999, p: 0.4 }}>
+                          <Button
+                            onClick={() => setFeedCategory('all')}
+                            sx={{ borderRadius: 999, px: 2.2, fontWeight: 950, color: feedCategory === 'all' ? '#2f7bff' : 'text.secondary', border: feedCategory === 'all' ? '2px solid #2f7bff' : '2px solid transparent' }}
+                          >
+                            All Posts
+                          </Button>
+                          <Button
+                            onClick={() => setFeedCategory('promotion')}
+                            sx={{ borderRadius: 999, px: 2.2, fontWeight: 950, color: feedCategory === 'promotion' ? '#2f7bff' : 'text.secondary', border: feedCategory === 'promotion' ? '2px solid #2f7bff' : '2px solid transparent' }}
+                          >
+                            Promotions
+                          </Button>
+                        </Stack>
+                      </Stack>
                       <Button
                         fullWidth
                         onClick={() => setCreateOpen(true)}
-                        sx={{
-                          justifyContent: 'flex-start',
-                          borderRadius: 999,
-                          px: 2,
-                          py: 1.35,
-                          color: 'text.secondary',
-                          bgcolor: 'action.hover',
-                          fontWeight: 700,
-                        }}
+                        sx={{ justifyContent: 'flex-start', px: 0.5, py: 2.4, color: 'text.secondary', fontSize: '1.08rem', fontWeight: 600 }}
                       >
-                        Share something with everyone...
+                        What's on your mind?
                       </Button>
+                      <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 1.4 }}>
+                        <Stack direction="row" alignItems="center" spacing={0.6}>
+                          <IconButton aria-label="Add photo" onClick={() => setCreateOpen(true)} sx={{ color: '#2f7bff' }}>
+                            <PhotoCameraOutlinedIcon />
+                          </IconButton>
+                          <IconButton aria-label="Add feeling" onClick={() => setCreateOpen(true)} sx={{ color: '#2f7bff' }}>
+                            <SentimentSatisfiedAltOutlinedIcon />
+                          </IconButton>
+                          <Button startIcon={<CampaignOutlinedIcon />} onClick={() => { setFeedCategory('promotion'); setCreateOpen(true); }} sx={{ color: '#2f7bff', fontWeight: 950 }}>
+                            Promote
+                          </Button>
+                          <Box sx={{ flex: 1 }} />
+                          <Button variant="outlined" startIcon={<SendIcon />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3, py: 1, fontWeight: 950, color: 'text.primary', borderColor: 'text.secondary' }}>
+                            Post
+                          </Button>
+                        </Stack>
+                      </Box>
+                    </Paper>
+
+                    <Stack direction="row" spacing={1.2} sx={{ mb: 2.2, overflowX: 'auto', pb: 0.5 }}>
+                      {[
+                        ['latest', 'All Post'],
+                        ['foryou', 'For You'],
+                        ['liked', 'Most Liked'],
+                        ['commented', 'Most Commented'],
+                      ].map(([value, label]) => (
+                        <Chip
+                          key={value}
+                          label={label}
+                          clickable
+                          onClick={() => setFeedSort(value)}
+                          sx={{
+                            flexShrink: 0,
+                            px: 1,
+                            py: 2.2,
+                            fontWeight: 950,
+                            bgcolor: feedSort === value ? '#0b84ff' : 'transparent',
+                            color: feedSort === value ? '#fff' : 'text.secondary',
+                            border: '1px solid',
+                            borderColor: feedSort === value ? '#0b84ff' : 'divider',
+                          }}
+                        />
+                      ))}
                     </Stack>
-                    <TextField
-                      value={searchInput}
-                      onChange={(event) => setSearchInput(event.target.value)}
-                      placeholder="Search posts or usernames"
-                      size="small"
-                      fullWidth
-                      sx={{ mt: 2, '& .MuiOutlinedInput-root': { borderRadius: 999 } }}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <SearchIcon color="action" />
-                          </InputAdornment>
-                        ),
-                      }}
-                    />
-                  </Paper>
+
+                    {suggestedUsers.length > 0 && (
+                      <Paper elevation={0} sx={{ borderRadius: 4, p: 2, mb: 2.5, border: '1px solid', borderColor: 'divider' }}>
+                        <Typography variant="h6" sx={{ fontWeight: 950, mb: 1.6 }}>
+                          Suggested for you
+                        </Typography>
+                        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4,1fr)' }, gap: 1.4 }}>
+                          {suggestedUsers.map((suggestion) => (
+                            <Paper key={suggestion.username} elevation={0} sx={{ position: 'relative', borderRadius: 3, p: 1.6, textAlign: 'center', bgcolor: 'action.hover' }}>
+                              <IconButton
+                                size="small"
+                                aria-label={`Dismiss ${suggestion.username}`}
+                                onClick={() => setDismissedSuggestions((current) => [...current, suggestion.username])}
+                                sx={{ position: 'absolute', top: 6, right: 6, bgcolor: '#fff', color: '#111827', width: 28, height: 28 }}
+                              >
+                                <CloseIcon fontSize="small" />
+                              </IconButton>
+                              <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                                <UserAvatar username={suggestion.username} size={68} ring />
+                              </Box>
+                              <Typography sx={{ fontWeight: 950, mt: 1 }} noWrap>
+                                {suggestion.name}
+                              </Typography>
+                              <Typography variant="body2" color="text.secondary" noWrap>
+                                @{suggestion.username}
+                              </Typography>
+                              <Button fullWidth variant="contained" onClick={() => handleFollow(suggestion.username)} sx={{ mt: 1.4, borderRadius: 999, fontWeight: 950 }}>
+                                Follow
+                              </Button>
+                            </Paper>
+                          ))}
+                        </Box>
+                      </Paper>
+                    )}
+                  </>
                 )}
 
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5, px: 0.5 }}>
                   <Typography sx={{ fontWeight: 950 }}>
-                    {view === 'profile' ? 'My posts' : search ? `Results for "${search}"` : 'Public feed'}
+                    {view === 'profile' ? (profileTab === 'liked' ? 'Liked posts' : profileTab === 'commented' ? 'Commented posts' : 'My posts') : search ? `Results for "${search}"` : feedCategory === 'promotion' ? 'Promotions' : 'Public feed'}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {totalPosts} total post{totalPosts === 1 ? '' : 's'}
@@ -572,7 +767,7 @@ function SocialApp({ mode, onToggleMode }) {
                   </Alert>
                 )}
 
-                {loading ? (
+                {(view === 'profile' ? profileLoading : loading) ? (
                   <Stack spacing={2.5}>
                     {[1, 2].map((item) => (
                       <Paper key={item} elevation={0} sx={{ borderRadius: 5, p: 2.5, border: '1px solid', borderColor: 'divider' }}>
@@ -594,7 +789,7 @@ function SocialApp({ mode, onToggleMode }) {
                       <GroupsIcon sx={{ fontSize: 38 }} />
                     </Avatar>
                     <Typography variant="h6" sx={{ fontWeight: 950, mt: 2 }}>
-                      {view === 'profile' ? 'You have not posted yet' : search ? 'No matching posts' : 'The feed is waiting for its first post'}
+                      {view === 'profile' ? (profileTab === 'posts' ? 'You have not posted yet' : 'Nothing here yet') : search ? 'No matching posts' : 'The feed is waiting for its first post'}
                     </Typography>
                     <Typography color="text.secondary" sx={{ mt: 0.8, mb: 2.5 }}>
                       Add text, a photo, or both. Neither one is mandatory on its own.
@@ -609,6 +804,7 @@ function SocialApp({ mode, onToggleMode }) {
                       <PostCard
                         key={post.id}
                         post={post}
+                        authorLevel={levelForUsername(post.username)}
                         currentUser={user}
                         isFollowing={(user.following || []).includes(post.username)}
                         engagementCount={engagementCount}

@@ -36,6 +36,7 @@ async function seed() {
       {
         author: users[1]._id,
         username: users[1].username,
+        authorName: users[1].name,
         text: 'Welcome to the Mini Social feed. Share a thought, add a photo, and see likes and comments update instantly.',
         image: 'https://picsum.photos/seed/minisocial/1200/900',
         likes: [{ user: users[2]._id, username: users[2].username }],
@@ -44,13 +45,16 @@ async function seed() {
       {
         author: users[2]._id,
         username: users[2].username,
-        text: 'Small daily progress is still progress. What did you learn today?',
+        authorName: users[2].name,
+        category: 'promotion',
+        text: 'Small daily progress is still progress. What did you learn today? #Promotion',
         likes: [{ user: users[1]._id, username: users[1].username }],
         comments: [],
       },
       {
         author: users[0]._id,
         username: users[0].username,
+        authorName: users[0].name,
         text: 'This post has text only. The next one can be image-only, because neither field is mandatory on its own.',
         likes: [],
         comments: [],

@@ -27,6 +27,8 @@ const postSchema = new mongoose.Schema(
     author: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     // Username is copied onto the post so the public feed stays fast and simple.
     username: { type: String, required: true, trim: true, lowercase: true },
+    authorName: { type: String, default: '', trim: true, maxlength: 50 },
+    category: { type: String, enum: ['general', 'promotion'], default: 'general', index: true },
     text: { type: String, default: '', trim: true, maxlength: [1000, 'Post text cannot exceed 1000 characters'] },
     // Either a public image URL or a data URI created from an uploaded image.
     // Storing it in MongoDB keeps this assignment to exactly two collections
@@ -66,6 +68,8 @@ postSchema.methods.toFeedJSON = function toFeedJSON(currentUserId) {
     id: this._id.toString(),
     authorId: this.author.toString(),
     username: this.username,
+    authorName: this.authorName || this.username,
+    category: this.category || 'general',
     text: this.text,
     image: this.image,
     likes,

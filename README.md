@@ -33,7 +33,12 @@ After running the optional seed script once:
 - Comments with each commenter's username saved and displayed
 - Follow/unfollow authors from the post card
 - Instant (optimistic) like, comment, and follow updates with rollback on API errors
-- Search by post text or username
+- Search by post text, author name, or username
+- All Posts / Promotions category toggle
+- All Post, For You, Most Liked, and Most Commented feed filters
+- Suggested-for-you cards with follow/dismiss actions
+- Profile page with earned points, following/followers, rank, and Posts/Liked/Commented tabs
+- Comment suggestion chips inspired by the reference post screen
 - Efficient server-side pagination (`page` + `limit`) with infinite scroll and a Load More fallback
 - Responsive mobile-first layout with bottom navigation, desktop side navigation, and a leader board
 - Dark TaskPlanet-inspired theme plus a light theme toggle
@@ -157,7 +162,8 @@ The integration test uses an in-memory MongoDB instance and verifies registratio
 | POST | `/api/auth/login` | No | Login |
 | GET | `/api/auth/me` | Yes | Current user |
 | POST | `/api/auth/follow/:username` | Yes | Toggle follow |
-| GET | `/api/posts?page=1&limit=10&q=search` | Optional | Paginated public feed |
+| GET | `/api/auth/stats/:username` | Yes | Profile points and activity counts |
+| GET | `/api/posts?page=1&limit=10&q=search&sort=liked&category=promotion` | Optional | Paginated, filtered public feed |
 | POST | `/api/posts` | Yes | Create post (`text`, `image` file, and/or `imageUrl`) |
 | POST | `/api/posts/:id/like` | Yes | Toggle like |
 | POST | `/api/posts/:id/comments` | Yes | Add comment |

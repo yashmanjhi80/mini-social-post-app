@@ -37,8 +37,16 @@ import UserAvatar, { timeAgo } from './UserAvatar';
  * dark rounded card, author row with Follow, large media, purple engagement
  * strip, then like / comment / share actions with +5 chips.
  */
+const COMMENT_SUGGESTIONS = [
+  'How motivated are you today?',
+  'How many stars would you give this?',
+  "What's your favorite part of this post?",
+  'Good morning everyone, have a great day!',
+];
+
 export default function PostCard({
   post,
+  authorLevel = { label: 'Member', number: 1 },
   currentUser,
   isFollowing,
   engagementCount,
@@ -119,12 +127,12 @@ export default function PostCard({
           <UserAvatar username={post.username} size={56} ring />
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-              <Typography variant="h6" sx={{ fontWeight: 900, lineHeight: 1.15, maxWidth: 150 }} noWrap>
-                {post.username}
+              <Typography variant="h6" sx={{ fontWeight: 900, lineHeight: 1.15, maxWidth: 170 }} noWrap>
+                {post.authorName || post.username}
               </Typography>
               <Chip
                 icon={<DiamondOutlinedIcon sx={{ fontSize: 16 }} />}
-                label="Member"
+                label={`${authorLevel.number} ${authorLevel.label}`}
                 size="small"
                 sx={{
                   height: 28,
@@ -185,6 +193,9 @@ export default function PostCard({
           </Menu>
         </Stack>
 
+        {post.category === 'promotion' && (
+          <Chip label="Promotion" size="small" sx={{ mt: 1.6, bgcolor: 'rgba(250,204,21,.14)', color: '#facc15', border: '1px solid rgba(250,204,21,.55)', fontWeight: 900 }} />
+        )}
         {post.text && (
           <Typography sx={{ mt: 2, fontSize: { xs: '1.08rem', sm: '1.18rem' }, lineHeight: 1.45, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
             {post.text}
@@ -276,6 +287,9 @@ export default function PostCard({
       <Collapse in={commentsOpen} timeout="auto" unmountOnExit>
         <Divider />
         <Box sx={{ px: { xs: 2, sm: 2.5 }, py: 2 }}>
+          <Typography variant="h6" sx={{ fontWeight: 950, mb: 2 }}>
+            Comments ({post.commentCount})
+          </Typography>
           {post.comments.length === 0 ? (
             <Typography color="text.secondary" sx={{ mb: 2 }}>
               No comments yet. Start the conversation.
@@ -303,6 +317,23 @@ export default function PostCard({
             </Stack>
           )}
 
+          <Box sx={{ bgcolor: 'action.hover', borderRadius: 3, p: 1.6, mb: 2 }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
+              <Box>
+                <Typography sx={{ fontWeight: 950 }}>Start a conversation</Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Tap any suggestion to use it
+                </Typography>
+              </Box>
+              <Chip label="+5 Points" size="small" sx={{ bgcolor: 'rgba(124,58,237,.22)', color: '#c4b5fd', fontWeight: 900 }} />
+            </Stack>
+            <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1} sx={{ mt: 1.4 }}>
+              {COMMENT_SUGGESTIONS.map((suggestion) => (
+                <Chip key={suggestion} label={suggestion} clickable onClick={() => setCommentText(suggestion)} sx={{ height: 'auto', py: 0.7, '& .MuiChip-label': { whiteSpace: 'normal' } }} />
+              ))}
+            </Stack>
+          </Box>
+
           <Box component="form" onSubmit={submitComment}>
             <Stack direction="row" spacing={1.2} alignItems="center">
               <UserAvatar username={currentUser?.username || 'you'} size={38} />
@@ -325,6 +356,9 @@ export default function PostCard({
                 <SendIcon fontSize="small" />
               </IconButton>
             </Stack>
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1.2 }}>
+              Earn up to 5 Points for every Like + quality comment (5+ words recommended).
+            </Typography>
           </Box>
         </Box>
       </Collapse>
