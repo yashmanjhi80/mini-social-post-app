@@ -1,6 +1,6 @@
 import { Avatar } from '@mui/material';
 
-const COLORS = ['#2563eb', '#7c3aed', '#db2777', '#059669', '#d97706', '#0891b2', '#dc2626'];
+const COLORS = ['#F7CB45', '#d97706', '#db2777', '#059669', '#d97706', '#0891b2', '#dc2626'];
 
 export function colorForName(name = '') {
   let hash = 0;

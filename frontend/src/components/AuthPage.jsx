@@ -21,10 +21,10 @@ const fieldSx = {
     backgroundColor: 'rgba(255,255,255,.035)',
     '& fieldset': { borderColor: 'rgba(148,163,184,.38)' },
     '&:hover fieldset': { borderColor: 'rgba(148,163,184,.7)' },
-    '&.Mui-focused fieldset': { borderColor: '#2f7bff' },
+    '&.Mui-focused fieldset': { borderColor: '#F7CB45' },
   },
   '& .MuiInputLabel-root': { color: '#94a3b8' },
-  '& .MuiInputLabel-root.Mui-focused': { color: '#7db4ff' },
+  '& .MuiInputLabel-root.Mui-focused': { color: '#facc15' },
   '& input:-webkit-autofill': {
     WebkitBoxShadow: '0 0 0 100px #0b1220 inset',
     WebkitTextFillColor: '#fff',
@@ -97,7 +97,7 @@ export default function AuthPage() {
               Create a post, share a photo, and connect with everyone on the public social feed.
             </Typography>
             <Stack direction="row" justifyContent="center" spacing={0.8} sx={{ mt: 2 }}>
-              <Box sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: '#2563eb' }} />
+              <Box sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: '#F7CB45' }} />
               <Box sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: 'rgba(255,255,255,.65)' }} />
               <Box sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: 'rgba(255,255,255,.65)' }} />
             </Stack>
@@ -214,7 +214,7 @@ export default function AuthPage() {
                   setMode(isRegister ? 'login' : 'register');
                   setError('');
                 }}
-                sx={{ color: '#60a5fa', fontWeight: 900, textTransform: 'none', p: 0, minWidth: 0 }}
+                sx={{ color: '#facc15', fontWeight: 900, textTransform: 'none', p: 0, minWidth: 0 }}
               >
                 {isRegister ? 'Login' : 'Create account'}
               </Button>

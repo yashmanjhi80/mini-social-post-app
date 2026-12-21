@@ -129,9 +129,9 @@ export default function PostCard({
                   height: 28,
                   borderRadius: 999,
                   bgcolor: 'rgba(37,99,235,.14)',
-                  color: '#60a5fa',
+                  color: '#facc15',
                   fontWeight: 900,
-                  '& .MuiChip-icon': { color: '#7dd3fc', ml: 0.7 },
+                  '& .MuiChip-icon': { color: '#fde68a', ml: 0.7 },
                 }}
               />
             </Stack>
@@ -223,7 +223,7 @@ export default function PostCard({
             px: 1.6,
             py: 1.05,
             borderRadius: 2.5,
-            color: '#e9d5ff',
+            color: '#fef3c7',
             background: 'linear-gradient(90deg, rgba(88,28,135,.78), rgba(49,46,129,.72))',
             border: '1px solid rgba(192,132,252,.35)',
           }}
@@ -266,7 +266,7 @@ export default function PostCard({
               <PipitIcon name="comment" size={28} />
             </IconButton>
             <Typography sx={{ fontWeight: 900, minWidth: 18 }}>{post.commentCount}</Typography>
-            <Chip label="+5" size="small" sx={{ height: 24, bgcolor: 'rgba(124,58,237,.22)', color: '#c4b5fd', fontWeight: 900 }} />
+            <Chip label="+5" size="small" sx={{ height: 24, bgcolor: 'rgba(124,58,237,.22)', color: '#fde68a', fontWeight: 900 }} />
           </Stack>
 
           <IconButton aria-label="Share post" onClick={sharePost} sx={{ color: 'text.secondary' }}>
@@ -316,7 +316,7 @@ export default function PostCard({
                   Tap any suggestion to use it
                 </Typography>
               </Box>
-              <Chip label="+5 Points" size="small" sx={{ bgcolor: 'rgba(124,58,237,.22)', color: '#c4b5fd', fontWeight: 900 }} />
+              <Chip label="+5 Points" size="small" sx={{ bgcolor: 'rgba(124,58,237,.22)', color: '#fde68a', fontWeight: 900 }} />
             </Stack>
             <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1} sx={{ mt: 1.4 }}>
               {COMMENT_SUGGESTIONS.map((suggestion) => (

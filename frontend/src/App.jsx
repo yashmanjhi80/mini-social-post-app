@@ -49,8 +49,8 @@ function buildTheme(mode) {
   return createTheme({
     palette: {
       mode,
-      primary: { main: '#2563eb' },
-      secondary: { main: '#7c3aed' },
+      primary: { main: '#F7CB45', contrastText: '#191919' },
+      secondary: { main: '#d97706' },
       background: {
         default: dark ? '#050b18' : '#f4f6fb',
         paper: dark ? '#08111f' : '#ffffff',
@@ -568,7 +568,7 @@ function SocialApp({ mode, onToggleMode }) {
               <>
                 {view === 'profile' && (
                   <Paper elevation={0} sx={{ borderRadius: 4, mb: 2.5, border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
-                    <Box sx={{ height: 110, background: 'linear-gradient(120deg,#f8fafc 0%,#dbeafe 45%,#facc15 100%)' }} />
+                    <Box sx={{ height: 110, background: 'linear-gradient(120deg,#f8fafc 0%,#fef3c7 45%,#facc15 100%)' }} />
                     <Box sx={{ px: 2.5, pb: 2.5 }}>
                       <Box sx={{ mt: -7, mb: 1.5 }}>
                         <UserAvatar username={user.username} size={112} ring />
@@ -578,7 +578,7 @@ function SocialApp({ mode, onToggleMode }) {
                           <Typography variant="h5" sx={{ fontWeight: 950 }}>
                             {user.name}
                           </Typography>
-                          <Chip label={`${levelForUsername(user.username).number} ${levelForUsername(user.username).label}`} size="small" sx={{ mt: 0.8, bgcolor: 'rgba(37,99,235,.14)', color: '#60a5fa', fontWeight: 900 }} />
+                          <Chip label={`${levelForUsername(user.username).number} ${levelForUsername(user.username).label}`} size="small" sx={{ mt: 0.8, bgcolor: 'rgba(37,99,235,.14)', color: '#facc15', fontWeight: 900 }} />
                           <Typography color="text.secondary" sx={{ mt: 0.8 }}>
                             @{user.username}
                           </Typography>
@@ -588,7 +588,7 @@ function SocialApp({ mode, onToggleMode }) {
                         </Box>
                         <Box sx={{ textAlign: { xs: 'left', sm: 'right' } }}>
                           <Typography color="text.secondary">Earned Points</Typography>
-                          <Typography variant="h5" sx={{ fontWeight: 950, color: '#2f7bff' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 950, color: '#F7CB45' }}>
                             {(profileStats?.points ?? points).toLocaleString()}
                           </Typography>
                         </Box>
@@ -622,8 +622,8 @@ function SocialApp({ mode, onToggleMode }) {
                               flexShrink: 0,
                               borderRadius: 999,
                               fontWeight: 950,
-                              color: profileTab === value ? '#2f7bff' : 'text.secondary',
-                              borderBottom: profileTab === value ? '3px solid #2f7bff' : '3px solid transparent',
+                              color: profileTab === value ? '#F7CB45' : 'text.secondary',
+                              borderBottom: profileTab === value ? '3px solid #F7CB45' : '3px solid transparent',
                             }}
                           >
                             {label}
@@ -645,7 +645,7 @@ function SocialApp({ mode, onToggleMode }) {
                         fullWidth
                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 3, py: 0.4 } }}
                       />
-                      <IconButton aria-label="Search" sx={{ border: '2px solid #2f7bff', color: '#2f7bff', width: 48, height: 48 }}>
+                      <IconButton aria-label="Search" sx={{ border: '2px solid #F7CB45', color: '#F7CB45', width: 48, height: 48 }}>
                         <PipitIcon name="search" size={28} />
                       </IconButton>
                       <UserAvatar username={user.username} size={48} ring />
@@ -659,13 +659,13 @@ function SocialApp({ mode, onToggleMode }) {
                         <Stack direction="row" sx={{ bgcolor: 'action.hover', borderRadius: 999, p: 0.4 }}>
                           <Button
                             onClick={() => setFeedCategory('all')}
-                            sx={{ borderRadius: 999, px: 2.2, fontWeight: 950, color: feedCategory === 'all' ? '#2f7bff' : 'text.secondary', border: feedCategory === 'all' ? '2px solid #2f7bff' : '2px solid transparent' }}
+                            sx={{ borderRadius: 999, px: 2.2, fontWeight: 950, color: feedCategory === 'all' ? '#F7CB45' : 'text.secondary', border: feedCategory === 'all' ? '2px solid #F7CB45' : '2px solid transparent' }}
                           >
                             All Posts
                           </Button>
                           <Button
                             onClick={() => setFeedCategory('promotion')}
-                            sx={{ borderRadius: 999, px: 2.2, fontWeight: 950, color: feedCategory === 'promotion' ? '#2f7bff' : 'text.secondary', border: feedCategory === 'promotion' ? '2px solid #2f7bff' : '2px solid transparent' }}
+                            sx={{ borderRadius: 999, px: 2.2, fontWeight: 950, color: feedCategory === 'promotion' ? '#F7CB45' : 'text.secondary', border: feedCategory === 'promotion' ? '2px solid #F7CB45' : '2px solid transparent' }}
                           >
                             Promotions
                           </Button>
@@ -680,13 +680,13 @@ function SocialApp({ mode, onToggleMode }) {
                       </Button>
                       <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 1.4 }}>
                         <Stack direction="row" alignItems="center" spacing={0.6}>
-                          <IconButton aria-label="Add photo" onClick={() => setCreateOpen(true)} sx={{ color: '#2f7bff' }}>
+                          <IconButton aria-label="Add photo" onClick={() => setCreateOpen(true)} sx={{ color: '#F7CB45' }}>
                             <PipitIcon name="camera" size={28} />
                           </IconButton>
-                          <IconButton aria-label="Add feeling" onClick={() => setCreateOpen(true)} sx={{ color: '#2f7bff' }}>
+                          <IconButton aria-label="Add feeling" onClick={() => setCreateOpen(true)} sx={{ color: '#F7CB45' }}>
                             <PipitIcon name="emoji" size={28} />
                           </IconButton>
-                          <Button startIcon={<PipitIcon name="megaphone" size={28} />} onClick={() => { setFeedCategory('promotion'); setCreateOpen(true); }} sx={{ color: '#2f7bff', fontWeight: 950 }}>
+                          <Button startIcon={<PipitIcon name="megaphone" size={28} />} onClick={() => { setFeedCategory('promotion'); setCreateOpen(true); }} sx={{ color: '#F7CB45', fontWeight: 950 }}>
                             Promote
                           </Button>
                           <Box sx={{ flex: 1 }} />
@@ -714,10 +714,10 @@ function SocialApp({ mode, onToggleMode }) {
                             px: 1,
                             py: 2.2,
                             fontWeight: 950,
-                            bgcolor: feedSort === value ? '#0b84ff' : 'transparent',
+                            bgcolor: feedSort === value ? '#F7CB45' : 'transparent',
                             color: feedSort === value ? '#fff' : 'text.secondary',
                             border: '1px solid',
-                            borderColor: feedSort === value ? '#0b84ff' : 'divider',
+                            borderColor: feedSort === value ? '#F7CB45' : 'divider',
                           }}
                         />
                       ))}
@@ -874,8 +874,8 @@ function SocialApp({ mode, onToggleMode }) {
           width: 64,
           height: 64,
           bgcolor: 'transparent',
-          color: '#2f7bff',
-          border: '2px solid #2f7bff',
+          color: '#F7CB45',
+          border: '2px solid #F7CB45',
           boxShadow: '0 12px 30px rgba(37,99,235,.28)',
           '&:hover': { bgcolor: 'rgba(37,99,235,.12)' },
         }}
