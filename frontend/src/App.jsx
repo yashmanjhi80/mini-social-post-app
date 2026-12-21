@@ -362,7 +362,7 @@ function SocialApp({ mode, onToggleMode }) {
 
   if (checkingSession) {
     return (
-      <Box sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', bgcolor: 'background.default' }}>
+      <Box sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', bgcolor: mode === 'dark' ? 'rgba(5,11,24,.55)' : 'rgba(255,255,255,.55)', backdropFilter: 'blur(6px)' }}>
         <Stack spacing={1.6} alignItems="center">
           <Box className="pipit-bird-wrap">
             <Box component="img" src="/pipit-body.png" alt="" />
