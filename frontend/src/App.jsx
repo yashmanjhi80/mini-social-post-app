@@ -689,7 +689,7 @@ function SocialApp({ mode, onToggleMode }) {
                             Promote
                           </Button>
                           <Box sx={{ flex: 1 }} />
-                          <Button variant="contained" startIcon={<PipitIcon name="send" size={24} />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3, py: 1, fontWeight: 950 }}>
+                          <Button variant="contained" startIcon={<PipitIcon name="send-dark" size={24} />} onClick={() => setCreateOpen(true)} sx={{ borderRadius: 999, px: 3, py: 1, fontWeight: 950 }}>
                             Post
                           </Button>
                         </Stack>
